@@ -1,4 +1,6 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../models/habitude.dart';
 
 class AccueilScreen extends StatefulWidget {
@@ -9,11 +11,36 @@ class AccueilScreen extends StatefulWidget {
 }
 
 class _AccueilScreenState extends State<AccueilScreen> {
-  final List<Habitude> _habitudes = [
-    Habitude(id: '1', nom: 'Boire de l\'eau'),
-    Habitude(id: '2', nom: 'Lire 20 minutes'),
-    Habitude(id: '3', nom: 'Faire du sport'),
-  ];
+  List<Habitude> _habitudes = [];
+  bool _chargementTermine = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _charger();
+  }
+
+  Future<void> _charger() async {
+    final prefs = await SharedPreferences.getInstance();
+    final donnees = prefs.getString('habitudes');
+    if (donnees != null) {
+      final liste = jsonDecode(donnees) as List;
+      _habitudes = liste.map((h) => Habitude.fromJson(h)).toList();
+    } else {
+      _habitudes = [
+        Habitude(id: '1', nom: 'Boire de l\'eau'),
+        Habitude(id: '2', nom: 'Lire 20 minutes'),
+        Habitude(id: '3', nom: 'Faire du sport'),
+      ];
+    }
+    setState(() => _chargementTermine = true);
+  }
+
+  Future<void> _sauvegarder() async {
+    final prefs = await SharedPreferences.getInstance();
+    final donnees = jsonEncode(_habitudes.map((h) => h.toJson()).toList());
+    await prefs.setString('habitudes', donnees);
+  }
 
   void _toggleCoche(Habitude habitude) {
     setState(() {
@@ -26,12 +53,14 @@ class _AccueilScreenState extends State<AccueilScreen> {
         habitude.joursCoches.add(DateTime.now());
       }
     });
+    _sauvegarder();
   }
 
   void _supprimer(String id) {
     setState(() {
       _habitudes.removeWhere((h) => h.id == id);
     });
+    _sauvegarder();
   }
 
   void _ouvrirDialogueAjout() {
@@ -60,6 +89,7 @@ class _AccueilScreenState extends State<AccueilScreen> {
                     nom: texte,
                   ));
                 });
+                _sauvegarder();
                 Navigator.pop(context);
               }
             },
@@ -72,6 +102,9 @@ class _AccueilScreenState extends State<AccueilScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (!_chargementTermine) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
     return Scaffold(
       appBar: AppBar(title: const Text('Mes Habitudes')),
       body: ListView.builder(

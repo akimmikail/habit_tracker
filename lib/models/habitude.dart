@@ -16,4 +16,20 @@ class Habitude {
         d.month == aujourdhui.month &&
         d.day == aujourdhui.day);
   }
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'nom': nom,
+        'joursCoches': joursCoches.map((d) => d.toIso8601String()).toList(),
+      };
+
+  factory Habitude.fromJson(Map<String, dynamic> json) {
+    return Habitude(
+      id: json['id'],
+      nom: json['nom'],
+      joursCoches: (json['joursCoches'] as List)
+          .map((s) => DateTime.parse(s))
+          .toList(),
+    );
+  }
 }
