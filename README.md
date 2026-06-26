@@ -23,7 +23,8 @@ Habit Tracker permet de créer ses propres habitudes (boire de l'eau, lire, fair
 
 | Accueil | Historique & Statistiques | Paramètres |
 |---|---|---|
-| _à ajouter_ | _à ajouter_ | _à ajouter_ |
+| <img width="301" height="624" alt="Capture d&#39;écran 2026-06-25 225233" src="https://github.com/user-attachments/assets/52c0c195-4611-4884-8c9a-b1cae02489ad" />| <img width="293" height="617" alt="Capture d&#39;écran 2026-06-25 225553" src="https://github.com/user-attachments/assets/1a9ba5ee-6ab4-4fe0-b9ca-80742971c29b" />
+| <img width="303" height="625" alt="Capture d&#39;écran 2026-06-26 095347" src="https://github.com/user-attachments/assets/27297af4-d81f-4960-8cca-0ca6003bd11d" /> |
 
 > Ajoute ici tes captures d'écran (glisser les images dans ce fichier sur GitHub, ou les déposer dans un dossier `screenshots/` et les référencer avec `![Accueil](screenshots/accueil.png)`).
 
